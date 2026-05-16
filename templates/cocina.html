@@ -1,0 +1,125 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<div class="container mt-5">
+
+    <h1 class="text-center text-warning mb-5">
+
+        Panel de Cocina
+
+    </h1>
+
+    <div class="row">
+
+        {% set mesas = [] %}
+
+        {% for p in pedidos %}
+
+            {% if p[4] not in mesas %}
+
+                {% set _ = mesas.append(p[4]) %}
+
+            {% endif %}
+
+        {% endfor %}
+
+        {% for mesa in mesas %}
+
+        <div class="col-md-6">
+
+            <div class="mesa-card">
+
+                <div class="mesa-header">
+
+                    🍽️ Mesa {{ mesa }}
+
+                </div>
+
+                {% for p in pedidos %}
+
+                    {% if p[4] == mesa %}
+
+                    <div class="pedido-card">
+
+                        <h4>
+
+                            {{ p[2] }}
+
+                        </h4>
+
+                        <p>
+
+                            Cliente:
+                            <strong>{{ p[1] }}</strong>
+
+                        </p>
+
+                        <p>
+
+                            Cantidad:
+                            <strong>{{ p[3] }}</strong>
+
+                        </p>
+
+                        <p>
+
+                            Estado:
+                            <strong class="text-warning">
+
+                                {{ p[5] }}
+
+                            </strong>
+
+                        </p>
+
+                        <p>
+
+                            ⏰ Tiempo estimado:
+                            <strong>
+
+                                15 - 25 min
+
+                            </strong>
+
+                        </p>
+
+                        <div class="d-flex gap-2">
+
+                            <a
+                                href="/estado/{{ p[0] }}"
+                                class="btn btn-success w-100"
+                            >
+
+                                Pedido Listo
+
+                            </a>
+
+                            <a
+                                href="/faltante/{{ p[0] }}"
+                                class="btn btn-danger w-100"
+                            >
+
+                                Falta Algo
+
+                            </a>
+
+                        </div>
+
+                    </div>
+
+                    {% endif %}
+
+                {% endfor %}
+
+            </div>
+
+        </div>
+
+        {% endfor %}
+
+    </div>
+
+</div>
+
+{% endblock %}

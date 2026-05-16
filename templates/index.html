@@ -1,0 +1,123 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<div class="hero">
+
+    <div class="overlay">
+
+        <h1>Luxury Restaurant</h1>
+
+        <p>
+            Experiencia Gourmet 5 Estrellas
+        </p>
+
+    </div>
+
+</div>
+
+<div class="container mt-5">
+
+    <!-- OBTENER CATEGORÍAS -->
+
+    {% set categorias = [] %}
+
+    {% for p in productos %}
+
+        {% if p[5] not in categorias %}
+
+            {% set _ = categorias.append(p[5]) %}
+
+        {% endif %}
+
+    {% endfor %}
+
+    <!-- MOSTRAR CADA CATEGORÍA -->
+
+    {% for categoria in categorias %}
+
+        <h1 class="categoria-titulo">
+
+            {{ categoria }}
+
+        </h1>
+
+        <div class="row">
+
+            {% for p in productos %}
+
+                {% if p[5] == categoria %}
+
+                <div class="col-md-4">
+
+                    <div class="card product-card">
+
+                        <img src="{{ p[4] }}">
+
+                        <div class="card-body">
+
+                            <h3>{{ p[1] }}</h3>
+
+                            <p>{{ p[2] }}</p>
+
+                            <h4 class="text-warning">
+                                $ {{ p[3] }}
+                            </h4>
+
+                            <form action="/pedido" method="POST">
+
+                                <input
+                                    type="text"
+                                    name="cliente"
+                                    placeholder="Tu nombre"
+                                    class="form-control mb-2"
+                                    required
+                                >
+
+                                <input
+                                    type="number"
+                                    name="mesa"
+                                    placeholder="Mesa"
+                                    class="form-control mb-2"
+                                    required
+                                >
+
+                                <input
+                                    type="hidden"
+                                    name="producto"
+                                    value="{{ p[1] }}"
+                                >
+
+                                <input
+                                    type="number"
+                                    name="cantidad"
+                                    value="1"
+                                    min="1"
+                                    class="form-control mb-2"
+                                >
+
+                                <button class="btn btn-gold w-100">
+
+                                    Ordenar
+
+                                </button>
+
+                            </form>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+                {% endif %}
+
+            {% endfor %}
+
+        </div>
+
+    {% endfor %}
+
+</div>
+
+{% endblock %}
